@@ -62,14 +62,14 @@ def get_ist_time_formatted():
 # --- Global Variables ---
 SESSION_FILE = 'active_session.txt'
 VALID_USERNAME = 'admin'
-VALID_PASSWORD = 'admin123'
+VALID_PASSWORD = os.environ['APP_PASSWORD']
 
 # Zerodha Kite Connect Configuration - REQUIRED FOR LIVE TRADING
 KITE_CONFIG = {
-    'api_key': '9aiu7a2k8wu9kn56',  # Your Zerodha API key
-    'api_secret': 'kdrz7wtjhow8etyixr2nq2hmf589vf4c',  
-    'access_token': 'gVsZMCvfaoeQH2O1IrClxhCmcYMXYrQK',  
-    'request_token': 'l8o4oHiHYJqwNVocDQdCuqS4tvqfsCeu'  
+    'api_key': os.environ.get('KITE_API_KEY', ''),  # Your Zerodha API key
+    'api_secret': os.environ.get('KITE_API_SECRET', ''),  
+    'access_token': os.environ.get('KITE_ACCESS_TOKEN', ''),  
+    'request_token': os.environ.get('KITE_REQUEST_TOKEN', '')  
 }
 
 # --- Session Monitor Constants ---
@@ -3225,7 +3225,7 @@ def initialize_truedata():
     if app_state['td_obj'] is None:
         try:
             app_state['td_obj'] = TD_live(
-                'tdwsp690', 'bishnu@690',
+                os.environ.get('TRUEDATA_USERNAME', ''), os.environ.get('TRUEDATA_PASSWORD', ''),
                 live_port=8084,
                 log_level=logging.WARNING,
                 compression=False
